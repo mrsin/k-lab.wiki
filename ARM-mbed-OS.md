@@ -1,16 +1,16 @@
 Успешно скомпилил Hello World для STM32F429i-DISCO:
 
-#include "mbed/mbed.h"
+    #include "mbed/mbed.h"
 
-static void blinky(void) {
-    static DigitalOut led(LED1);
-    led = !led;
-    printf("LED = %d \r\n",led.read());
-}
+    static void blinky(void) {
+      static DigitalOut led(LED1);
+      led = !led;
+      printf("LED = %d \r\n",led.read());
+    }
 
-void app_start(int, char**) {
-    minar::Scheduler::postCallback(blinky).period(minar::milliseconds(1000));
-}
+    void app_start(int, char**) {
+      minar::Scheduler::postCallback(blinky).period(minar::milliseconds(1000));
+    }
 
 ===========
 
