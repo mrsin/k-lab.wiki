@@ -81,7 +81,7 @@ Run > Debug configurations...
 
 Теперь в консоли запускаем openocd:
 
-openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg -c "init"
+    openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg
 
 А в Eclipse нажимаем на отладку. Если все ок, то Eclipse предложит перейти в перспективу отладки и остановит программу. Можно ставить точку останова в коде и возобновить работу программы.
 
