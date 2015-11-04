@@ -38,26 +38,11 @@ STM32CubeMX умеет генерировать проекты для неско
     или
     http://www.st.com/web/catalog/tools/FM147/SC1887/PF259459
 
-В Linux настроить права на USB через UDEV:
-
-    cat /etc/udev/rules.d/49-stlinkv2.rules
-
-    # stm32 discovery boards, with onboard st/linkv2
-    # ie, STM32L, STM32F4.
-    # STM32VL has st/linkv1, which is quite different
-
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", \
-    MODE:="0666", \
-    SYMLINK+="stlinkv2_%n"
-
-    # If you share your linux system with other users, or just don't like the
-    # idea of write permission for everybody, you can replace MODE:="0666" with
-    # OWNER:="yourusername" to create the device owned by you, or with
-    # GROUP:="somegroupname" and mange access using standard unix groups.
-
-Перезагрузить правила UDEV
+В Linux настроить права на USB через UDEV. Для этого надо положить в /etc/udev/rules.d/ файл openocd-bin/share/openocd/contrib/99-openocd.rules, который идет в комплекте с openocd. Перезагрузить правила UDEV:
 
     udevadm control --reload-rules
+
+После этого при подключении контроллера по USB команда dmesg должна показывать данные устройства, в том числе имя файла вида ttyACMX, а в случае Nucleo будет показывать подключение флешки для закачки прошивки.
 
 ## OpenOCD ##
 
@@ -80,6 +65,7 @@ http://openocd.org/
 Скачиваем сборку Eclipse для C/C++ и установливаем ее как обычно под свою ОС.
 
 Импортируем код в новый проект:
+
     File > New... > Makefile Project with Existing Code
 
 Устанавливаем дополнительный пакет GDB Hardware Debugging:
