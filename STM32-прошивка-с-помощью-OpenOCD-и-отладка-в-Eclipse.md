@@ -1,18 +1,43 @@
 В лаборатории робототехники КубГУ есть микроконтроллеры STM32F429I-Discovery, STM32F411RE-Nucleo. В основе мощный 32-битный ARM-процессор с математическим сопроцессором (STM32F4...) + отладчик JTAG (ST-LINK 2). Т.е. в отличие от, например, Arduino, можно ставить точки останова, пошагово отлаживать программу, смотреть состояние переменных, стек и т.д.
 
-1. Заходим на https://launchpad.net/gcc-arm-embedded и скачиваем компилятор под свою платформу. Это компилятор от разработчиков ядра ARM. Им можно скомпилировать программы под эти контроллеры, например, на базе библиотек, примеров и шаблонов из STM32F4 CubeMX (http://www.st.com/stm32cube) или libopencm3 (http://libopencm3.org/). В результате компиляции вы должны получить бинарные файлы .hex или .bin для прошивки контроллера и .elf файл для отладки.
+1. Заходим на https://launchpad.net/gcc-arm-embedded и скачиваем компилятор под свою платформу. Это компилятор от разработчиков ядра ARM. Им можно скомпилировать программы под эти контроллеры.
 
-2. Устанавливаем OpenOCD под свою платформу. Это программа для прошивки и отладки контроллера по JTAG:
+2. Теперь необходимо установить библиотеку, шаблоны проектов и примеры. В отличие Arduino, под STM32 есть несколько популятных вариантов низкоуровневых библиотек, которые работают на голом железе, библиотек с высоким уровнем абстракции, полноценных операционных систем.
+
+а) STM32CubeMX (http://www.st.com/stm32cube) -- это графический инструмент настройки и генерации шаблонов проектов, библиотека Hardware Abstraction Layer (HAL)  и примеры кода от разработчиков процессоров STM32 под все их процессоры и микроконтроллеры. 
+
+Генератор проектов STM32CubeMX работает как отдельное приложение под Java. Чтобы его установить под Linux или MacOS надо переименовать установочный exe-файл в jar и выполнить:
+
+    java -jar SetupSTM32CubeMX-4.11.0.jar
+
+Также есть версия STM32CubeMX в виде плагина к Eclipse (http://www.st.com/web/en/catalog/tools/PF257931). Для ее установки нужно в Eclipse выбрать:
+
+    Help > Install New Software...
+
+Нажать кнопки Add..., затем Archive... и выбрать zip-архив с плагином.
+
+STM32CubeMX умеет генерировать проекты для нескольких IDE: EWARM, MDK-ARM 4 и 5, TrueStudio и SW4STM32. Eclipse пока не поддерживается. Чтобы импортировать сгенерированный проект в Eclipse надо делать проект SW4STM32, а затем сгенерировать make-файл с помощью скрипта https://github.com/baoshi/CubeMX2Makefile. После этого скомпилировать сгенерированный STM32CubeMX проект можно командой make, а импортировать в Eclipse так:
+
+    File > New > Makefile Project With Existing Code
+
+б) Библиотека libopencm3 (http://libopencm3.org/) и примеры (https://github.com/libopencm3/libopencm3). После установки компилируется командой make, а прошивается командой make flash. Импорт в Eclipse аналогично.
+
+В результате компиляции вы должны получить бинарные файлы .hex или .bin для прошивки контроллера и .elf файл для отладки.
+
+3. Устанавливаем OpenOCD под свою платформу. Это программа для прошивки и отладки контроллера по JTAG:
+
 http://openocd.sourceforge.net/
 
-3. Настраиваем работу с программаторм STLINK2 в своей ОС.
+4. Настраиваем работу с программаторм STLINK2 в своей ОС.
 
 В Windows надо установить драйвер для STLINK2:
+
     http://www.st.com/web/catalog/tools/FM147/SC1887/PF258167
     или
     http://www.st.com/web/catalog/tools/FM147/SC1887/PF259459
 
 В Linux настроить права на USB через UDEV:
+
     cat /etc/udev/rules.d/49-stlinkv2.rules
 
     # stm32 discovery boards, with onboard st/linkv2
@@ -46,6 +71,5 @@ Run > Debug configurations...
 GDB Hardware Debugging
 
 openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg -c "init"
-
 
 https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
