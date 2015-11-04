@@ -26,7 +26,7 @@ STM32CubeMX умеет генерировать проекты для неско
 
     CubeMX2Makefile.py путь_к_проекту_SW4STM32
 
-После этого скомпилировать проект можно командой make в каталоге проекта. Для Windows предварительно нужно будет установить GNU Make, под Ubuntu/Debian Linux достаточно установить одноименный пакет.
+После этого скомпилировать проект можно командой make в каталоге проекта. Для Windows предварительно нужно будет установить GNU Make (http://gnuwin32.sourceforge.net/packages/make.htm) и GNU Core Utilites (http://gnuwin32.sourceforge.net/packages/coreutils.htm), под Ubuntu/Debian Linux достаточно установить пакет make.
 
 Импортировать проект в Eclipse так:
 
