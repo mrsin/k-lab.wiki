@@ -20,7 +20,9 @@
 
 Нажать кнопки Add..., затем Archive... и выбрать zip-архив с плагином.
 
-STM32CubeMX умеет генерировать проекты для нескольких IDE: EWARM, MDK-ARM 4 и 5, TrueStudio и SW4STM32. Eclipse пока не поддерживается. Чтобы импортировать сгенерированный проект в Eclipse надо делать проект SW4STM32, а затем сгенерировать make-файл с помощью скрипта https://github.com/baoshi/CubeMX2Makefile. После этого скомпилировать сгенерированный STM32CubeMX проект можно командой make, а импортировать в Eclipse так:
+STM32CubeMX умеет генерировать проекты для нескольких IDE: EWARM, MDK-ARM 4 и 5, TrueStudio и SW4STM32. Eclipse пока напрямую не поддерживается.
+
+Чтобы импортировать сгенерированный проект в Eclipse надо делать проект для IDE SW4STM32, а затем сгенерировать make-файл с помощью скрипта https://github.com/baoshi/CubeMX2Makefile. После этого скомпилировать сгенерированный STM32CubeMX проект можно командой make, а импортировать в Eclipse так:
 
     File > New > Makefile Project With Existing Code
 
