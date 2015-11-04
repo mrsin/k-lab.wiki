@@ -84,10 +84,19 @@ http://openocd.org/
 
 Устанавливаем дополнительный пакет GDB Hardware Debugging:
 
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/hardware_debugger.jpg)
 
 Run > Debug configurations...
 GDB Hardware Debugging
 
 openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg -c "init"
+
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/build.jpg)
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration1.png)
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration2.png)
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_eclipse.png)
+
+
+
 
 https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
