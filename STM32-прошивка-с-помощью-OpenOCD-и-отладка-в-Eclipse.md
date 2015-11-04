@@ -86,17 +86,24 @@ http://openocd.org/
 
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/hardware_debugger.jpg)
 
+Добавляем новую конфигурацию отладки и настраиваем как на картинках.
+
 Run > Debug configurations...
+
 GDB Hardware Debugging
+
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration1.png)
+![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration2.png)
+
+Теперь в консоли запускаем openocd:
 
 openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg -c "init"
 
-![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/build.jpg)
-![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration1.png)
-![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration2.png)
+А в Eclipse нажимаем на отладку. Если все ок, то Eclipse предложит перейти в перспективу отладки и остановит программу. Можно ставить точку останова в коде и возобновить работу программы.
+
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_eclipse.png)
 
 
-
-
+## Дополнительные ссылки ##
+Подробнее про настройку Eclipse
 https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
