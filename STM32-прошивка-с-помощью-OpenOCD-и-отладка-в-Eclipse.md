@@ -90,8 +90,6 @@ http://openocd.org/
 
 Run > Debug configurations...
 
-GDB Hardware Debugging
-
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration1.png)
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_configuration2.png)
 
@@ -105,5 +103,7 @@ openocd -f interface/stlink-v2.cfg -f board/stm32f4discovery.cfg -c "init"
 
 
 ## Дополнительные ссылки ##
+
 Подробнее про настройку Eclipse
+
 https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
