@@ -30,10 +30,6 @@ STM32CubeMX умеет генерировать проекты для неско
 
     CubeMX2Makefile.py путь_к_проекту_SW4STM32
 
-Аналогично чтобы сделать Make-файл из проекта для IDE SW4STM32, взятого из примеров STM32Cube Firmware, можно воспользоваться скриптом https://github.com/mrsin/CubeMX2Makefile, каталог "SW4STM32/STM32F429I-Discovery" из примера переименовать в "SW4STM32/НАЗВАНИЕ_КАТАЛОГА_ПРИМЕРА Configuration". Например, для примера UART_TwoBoards_ComDMA, надо "SW4STM32/STM32F429I-Discovery" переименовать в каталог "SW4STM32/UART_TwoBoards_ComDMA Configuration", и выполнить:
-
-    CubeMX2Makefile.py ../UART_TwoBoards_ComDMA/
-
 После этого скомпилировать проект можно командой make в каталоге проекта. Для Windows предварительно нужно будет установить GNU Make (http://gnuwin32.sourceforge.net/packages/make.htm) и GNU Core Utilites (http://gnuwin32.sourceforge.net/packages/coreutils.htm), под Ubuntu/Debian Linux достаточно установить пакет make.
 
 Импортировать проект в Eclipse так:
