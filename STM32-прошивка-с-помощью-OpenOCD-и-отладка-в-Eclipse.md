@@ -102,6 +102,15 @@ Run > Debug configurations...
 
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/debug_eclipse.png)
 
+## Семихостинг ##
+
+Выводит printf() в консоль OpenOCD с помощью JTAG. Для этого в опции линкера в Make-файле надо добавить:
+
+    -specs=nosys.specs -specs=nano.specs -specs=rdimon.specs -lc -lrdimon
+
+В Initialization Commands на вкладке Startup в параметрах конфигурации отладки OpenOCD в Eclipse добавить:
+
+    monitor arm semihosting enable
 
 ## Дополнительные ссылки ##
 
