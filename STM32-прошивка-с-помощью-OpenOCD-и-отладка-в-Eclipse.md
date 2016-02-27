@@ -92,7 +92,7 @@ http://openocd.org/
 
 и GNU ARM OpenOCD Debugging:
 
-![](https://cs7064.vk.me/c404216/u2803053/docs/d321a31c2c30/Screenshot_2016-02-28_00-18-09.png)
+![](https://cs7064.vk.me/c404216/u2803053/docs/d321a31c2c30/Screenshot_2016-02-28_00-18-09.png?extra=0XjhG2MLzl4pBCkJNkO6Dh9lBhSoAZ4UeH4cYVjld5naXSn6NLx2BeWeTurYjkMfmNIYx7s5ixTC0w-SjQgYOldxrDGUz0aI6fUEGsw9OWJd5V3XG4iXLivtSP2XH2EzkPLr8Z-JMQ)
 
 Добавляем новую конфигурацию отладки и настраиваем как на картинках.
 
