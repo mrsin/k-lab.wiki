@@ -37,6 +37,8 @@ STM32CubeMX умеет генерировать проекты для неско
 
     File > New > Makefile Project With Existing Code
 
+Выбираем Cross GCC
+
 
 б) ST Peripheral Library ака SPL. Предыдущая версия библиотеки от ST, производителем более не поддерживается, для новых процессоров выходить не будет и не рекомендуется для старта новых проектов. Библиотека более низкоуровневая и более зрелая, чем HAL. На нее написано массу литературы, примеров и кода. Отличить примеры на ней от примеров на HAL можно по префиксам HAL в именах некоторых функций, например, GPIO_Init() в SPL стал HAL_GPIO_Init() в HAL.
 
@@ -126,6 +128,12 @@ https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
 
 ## Отладка с помощью EmbSysRegView ##
 
+Можно смотреть все регистры на паузе, заливка на плату автоматически, вывод в консоль жклипса
+#TODO как сделать, чтобы работал printf
+
 Устанавливаем плагины к eclipse с репозитория http://embsysregview.sourceforge.net/update:
-    Embedded Systems Register View (SFR)
-    EmbSysRegView Data	0.2.5.r180
+
+  Embedded Systems Register View (SFR)
+  EmbSysRegView Data
+
+Создаем debug configuration в GDB OpenOCD Debugging
