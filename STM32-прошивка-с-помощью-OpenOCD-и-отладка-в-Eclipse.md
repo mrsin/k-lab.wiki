@@ -37,6 +37,7 @@ STM32CubeMX умеет генерировать проекты для неско
 
     File > New > Makefile Project With Existing Code
 
+
 б) ST Peripheral Library ака SPL. Предыдущая версия библиотеки от ST, производителем более не поддерживается, для новых процессоров выходить не будет и не рекомендуется для старта новых проектов. Библиотека более низкоуровневая и более зрелая, чем HAL. На нее написано массу литературы, примеров и кода. Отличить примеры на ней от примеров на HAL можно по префиксам HAL в именах некоторых функций, например, GPIO_Init() в SPL стал HAL_GPIO_Init() в HAL.
 
 в) Библиотека libopencm3 (http://libopencm3.org/) и примеры (https://github.com/libopencm3/libopencm3). После установки компилируется командой make, а прошивается командой make flash. Импорт в Eclipse аналогично. Эта библиотека появилась как opensource-ответ (лицензия LGPL) на не совсем понятные условия лицензирования библиотек от ST и ARM. Сейчас, когда HAL и CMSIS выпущенны по лицензии BSD, это не очень актуально. Хотя качество библиотеки libopencm3, документация и примеры очень хороши. В отличие от двух предыдущих, библиотека работает не только на STM32, но и на других процессорах на ядре ARM Cortex M*. Это позволяет переносить код без особых изменеий на котроллеры разных производителей.
@@ -90,9 +91,7 @@ http://openocd.org/
 
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/hardware_debugger.jpg)
 
-и GNU ARM OpenOCD Debugging:
-
-![](https://psv4.vk.me/c404121/u2803053/docs/8e2aec21881f/Screenshot_2016-02-28_00-18-09.jpg)
+и GNU ARM OpenOCD Debugging с репозитория http://gnuarmeclipse.sourceforge.net/updates
 
 Добавляем новую конфигурацию отладки и настраиваем как на картинках.
 
@@ -124,3 +123,9 @@ Run > Debug configurations...
 Подробнее про настройку Eclipse
 
 https://developer.mbed.org/cookbook/eclipse-for-building-and-debugging
+
+## Отладка с помощью EmbSysRegView ##
+
+Устанавливаем плагины к eclipse с репозитория http://embsysregview.sourceforge.net/update:
+    Embedded Systems Register View (SFR)
+    EmbSysRegView Data	0.2.5.r180
