@@ -90,6 +90,10 @@ http://openocd.org/
 
 ![](https://raw.githubusercontent.com/wiki/mrsin/k-lab/STM32-eclipse-debug/hardware_debugger.jpg)
 
+и GNU ARM OpenOCD Debugging:
+
+![](https://cs7064.vk.me/c404216/u2803053/docs/d321a31c2c30/Screenshot_2016-02-28_00-18-09.png
+
 Добавляем новую конфигурацию отладки и настраиваем как на картинках.
 
 Run > Debug configurations...
