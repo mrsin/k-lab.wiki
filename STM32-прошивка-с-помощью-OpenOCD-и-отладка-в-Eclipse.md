@@ -31,6 +31,14 @@ STM32CubeMX умеет генерировать проекты для неско
 
     CubeMX2Makefile.py путь_к_проекту_SW4STM32
 
+Потом открыть сгенерированный файл и удалить кавычки в строчке с CDEFS. Например,
+
+    C_DEFS = -D__weak="__attribute__\(\(weak\)\)" -D__packed="__attribute__\(\(__packed__\)\)" -DUSE_HAL_DRIVER -DSTM32F303xC
+
+заменить на 
+
+     C_DEFS = -D__weak=__attribute__\(\(weak\)\) -D__packed=__attribute__\(\(__packed__\)\) -DUSE_HAL_DRIVER -DSTM32F303xC
+
 После этого скомпилировать проект можно командой make в каталоге проекта. Для Windows предварительно нужно будет установить GNU Make (http://gnuwin32.sourceforge.net/packages/make.htm) и GNU Core Utilites (http://gnuwin32.sourceforge.net/packages/coreutils.htm), под Ubuntu/Debian Linux достаточно установить пакет make.
 
 Импортировать проект в Eclipse так:
@@ -115,6 +123,10 @@ Run > Debug configurations...
 Выводит printf() в консоль OpenOCD с помощью JTAG. Для этого в опции линкера в Make-файле надо добавить:
 
     -specs=nosys.specs -specs=nano.specs -specs=rdimon.specs -lc -lrdimon
+
+Для корректного вывода float добавить ключ
+
+    LDFLAGS += -u _printf_float
 
 В Initialization Commands на вкладке Startup в параметрах конфигурации отладки OpenOCD в Eclipse добавить:
 
