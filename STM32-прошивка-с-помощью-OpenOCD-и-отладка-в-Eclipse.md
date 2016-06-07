@@ -120,11 +120,11 @@ Run > Debug configurations...
 
 ## Семихостинг ##
 
-Выводит printf() в консоль OpenOCD с помощью JTAG. Для этого в опции линкера в Make-файле надо добавить:
+Выводит printf("Some Debug Data\r\n") в консоль OpenOCD с помощью JTAG, наличие \r\n в конце обязательно т.к. иначе данные где-то буферизуются и не выводятся на экран. Для этого в опции линкера в Make-файле надо добавить:
 
     -specs=nosys.specs -specs=nano.specs -specs=rdimon.specs -lc -lrdimon
 
-Для корректного вывода float добавить ключ
+Для корректного вывода float в printf/sprintf добавить ключ
 
     LDFLAGS += -u _printf_float
 
